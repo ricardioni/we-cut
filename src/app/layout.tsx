@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import EasyWeekEmbed from "@/components/EasyWeekEmbed";
 import LanguageProvider from "@/components/LanguageProvider";
 import "@/styles/globals.css";
 
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: Props) {
     <html lang="uk">
       <body>
         <LanguageProvider>{children}</LanguageProvider>
+        <EasyWeekEmbed />
       </body>
     </html>
   );

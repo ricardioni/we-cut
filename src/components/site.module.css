@@ -18,6 +18,8 @@
   padding: 2.2rem 0 2.8rem;
   overflow: visible;
   position: relative;
+  /* Збіг з .locationLayout — ширина 3-ї колонки галереї: 220×w − 8px */
+  --loc-gallery-w: 1.1;
 }
 
 .heroGrid {
@@ -143,6 +145,15 @@
   justify-content: flex-end;
   gap: 1.35rem;
   flex-shrink: 0;
+  transform: translateY(13px);
+}
+
+.hero:not(.heroHomeNoHeaderBooking) .heroTopRightTools {
+  transform: translate(20px, 14px);
+}
+
+.heroHomeNoHeaderBooking .heroTopRightTools {
+  transform: translateY(0);
 }
 
 .heroTopRightTools a {
@@ -152,23 +163,36 @@
 .heroTopBookingBtn {
   display: none;
   flex-shrink: 0;
+  position: relative;
   border: 0;
   cursor: pointer;
   font-family: var(--gotham-regular);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 400;
   letter-spacing: 0.06em;
   text-transform: lowercase;
   color: var(--brand-accent);
-  background: #22160f;
-  padding: 0.5rem 0.85rem;
+  background: transparent;
+  isolation: isolate;
+  /* 22px; плашка на −8px нижче за попередній варіант (28px + calc(0.5rem − 6.25px)) */
+  padding: calc(0.5rem - 6.5px) 0.85rem;
   text-align: center;
   line-height: 1.25;
-  transition: opacity 0.2s ease;
+  white-space: nowrap;
 }
 
-.heroTopBookingBtn:hover {
-  opacity: 0.92;
+.heroTopBookingBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #22160f;
+  z-index: -1;
+  transform-origin: center;
+  transition: transform 0.28s ease;
+}
+
+.heroTopBookingBtn:hover::before {
+  transform: scale(1.2);
 }
 
 @media (min-width: 981px) {
@@ -190,6 +214,13 @@
 
   .heroTopBookingBtn {
     display: block;
+  }
+
+  .hero:not(.heroHomeNoHeaderBooking) .heroTopBookingBtn {
+    width: calc(220px * var(--loc-gallery-w) - 8px);
+    max-width: 100%;
+    box-sizing: border-box;
+    transform: translateY(-24px);
   }
 
   .heroTopRight {
@@ -379,12 +410,21 @@
   .revealHero2,
   .revealHero3,
   .revealBooking,
+  .revealTopBooking,
   .revealPhone,
   .revealTitleLine1,
   .revealTitleLine2,
   .revealTitleLine3 {
     animation: none;
     opacity: 1;
+  }
+
+  .heroTopBookingBtn::before {
+    transition: none;
+  }
+
+  .heroTopBookingBtn:hover::before {
+    transform: none;
   }
 }
 

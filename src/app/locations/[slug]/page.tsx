@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import BookingWidget from "@/components/BookingWidget";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import LocationPageView from "@/components/LocationPageView";
@@ -35,7 +34,6 @@ export default async function LocationPage({ params }: Props) {
     <div className={`${styles.page} ${styles.locationPage}`}>
       <Hero compact instagramUrl={contact.instagram} activeNav={activeNav} />
       <LocationPageView location={location} />
-      <BookingWidget />
       <Footer />
     </div>
   );

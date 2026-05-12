@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import BookingWidget from "@/components/BookingWidget";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import { useSiteLanguage } from "@/components/LanguageProvider";
@@ -101,7 +100,6 @@ export default function ServicesPage() {
       </a>
 
       <Footer className={styles.homeFixedFooter} />
-      <BookingWidget />
     </div>
   );
 }

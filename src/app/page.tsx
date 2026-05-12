@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import BookingWidget from "@/components/BookingWidget";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import { contact, locations } from "@/data/locations";
@@ -91,7 +90,6 @@ export default function HomePage() {
         <Image src="/media/hero-call-icon.png.png" alt="Call icon" width={44} height={44} />
       </a>
       <Footer className={styles.homeFixedFooter} />
-      <BookingWidget />
     </div>
   );
 }
