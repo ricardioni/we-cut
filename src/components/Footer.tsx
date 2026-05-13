@@ -6,8 +6,8 @@ type Props = {
 };
 
 export default function Footer({ className }: Props) {
-  const pech = locations.find((l) => l.slug === "kyiv-center");
-  const unit = locations.find((l) => l.slug === "lviv-district");
+  const pech = locations.find((l) => l.slug === "kyiv-pechersk");
+  const unit = locations.find((l) => l.slug === "kyiv-unitcity");
 
   if (!pech || !unit) {
     return null;

@@ -40,7 +40,7 @@ export function formatPhoneForFooter(e164: string): string {
 
 export const locations: LocationItem[] = [
   {
-    slug: "kyiv-center",
+    slug: "kyiv-pechersk",
     name: "WECUT Pechersk",
     city: "Kyiv",
     shortDescription: "Flagship studio in Pechersk.",
@@ -69,15 +69,15 @@ export const locations: LocationItem[] = [
       },
     },
     gallery: [
-      { type: "image", src: "/media/location-pechersk.jpg", alt: "WECUT Pechersk interior" },
-      { type: "image", src: "/media/hero-1.jpg", alt: "WECUT Pechersk" },
-      { type: "image", src: "/media/hero-2.jpg", alt: "WECUT Pechersk" },
-      { type: "image", src: "/media/hero-3.jpg", alt: "WECUT Pechersk" },
-      { type: "image", src: "/media/hero-1.jpg", alt: "WECUT Pechersk" },
+      { type: "image", src: "/media/photo-1_pechersk.png", alt: "WECUT Pechersk" },
+      { type: "image", src: "/media/photo-2_pechersk.png", alt: "WECUT Pechersk" },
+      { type: "image", src: "/media/photo-3_pechersk.png", alt: "WECUT Pechersk" },
+      { type: "image", src: "/media/photo-4_pechersk.png", alt: "WECUT Pechersk" },
+      { type: "image", src: "/media/photo-5_pechersk.png", alt: "WECUT Pechersk" },
     ],
   },
   {
-    slug: "lviv-district",
+    slug: "kyiv-unitcity",
     name: "WECUT UnitCity",
     city: "Kyiv",
     shortDescription: "Studio in UnitCity.",
@@ -106,11 +106,11 @@ export const locations: LocationItem[] = [
       },
     },
     gallery: [
-      { type: "image", src: "/media/location-unitcity.jpg", alt: "WECUT UnitCity interior" },
-      { type: "image", src: "/media/hero-2.jpg", alt: "WECUT UnitCity" },
-      { type: "image", src: "/media/hero-1.jpg", alt: "WECUT UnitCity" },
-      { type: "image", src: "/media/hero-3.jpg", alt: "WECUT UnitCity" },
-      { type: "image", src: "/media/hero-2.jpg", alt: "WECUT UnitCity" },
+      { type: "image", src: "/media/photo-1_unitcity.png", alt: "WECUT UnitCity" },
+      { type: "image", src: "/media/photo-2_unitcity.png", alt: "WECUT UnitCity" },
+      { type: "image", src: "/media/photo-3_unitcity.png", alt: "WECUT UnitCity" },
+      { type: "image", src: "/media/photo-4_unitcity.png", alt: "WECUT UnitCity" },
+      { type: "image", src: "/media/photo-5_unitcity.png", alt: "WECUT UnitCity" },
     ],
   },
 ];

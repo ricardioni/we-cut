@@ -405,6 +405,53 @@
   }
 }
 
+/* Сторінка локації: інтро → мета + фото1 → фото 2–5 по черзі → дзвінок → запис у хедері (поява на місці, без зсуву) */
+.revealLocationIntro,
+.revealLocationMeta,
+.revealLocationPhoto1,
+.revealLocationPhoto2,
+.revealLocationPhoto3,
+.revealLocationPhoto4,
+.revealLocationPhoto5,
+.revealLocationCall {
+  opacity: 0;
+  animation: revealOpacity 0.48s ease forwards;
+}
+
+.revealLocationIntro {
+  animation-delay: 0s;
+}
+
+/* Менший розрив після інтро; мета + фото 1 разом; фото 2–5 по черзі */
+.revealLocationMeta,
+.revealLocationPhoto1 {
+  animation-delay: 0.4s;
+}
+
+.revealLocationPhoto2 {
+  animation-delay: 0.55s;
+}
+
+.revealLocationPhoto3 {
+  animation-delay: 0.7s;
+}
+
+.revealLocationPhoto4 {
+  animation-delay: 0.85s;
+}
+
+.revealLocationPhoto5 {
+  animation-delay: 1s;
+}
+
+.revealLocationCall {
+  animation-delay: 1.58s;
+}
+
+.locationPage .hero .heroTopBookingBtn.revealTopBooking {
+  animation-delay: 2.05s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .revealHero1,
   .revealHero2,
@@ -417,6 +464,22 @@
   .revealTitleLine3 {
     animation: none;
     opacity: 1;
+  }
+
+  .revealLocationIntro,
+  .revealLocationMeta,
+  .revealLocationPhoto1,
+  .revealLocationPhoto2,
+  .revealLocationPhoto3,
+  .revealLocationPhoto4,
+  .revealLocationPhoto5,
+  .revealLocationCall {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  .locationPage .hero .heroTopBookingBtn.revealTopBooking {
+    animation-delay: 0s;
   }
 
   .heroTopBookingBtn::before {
@@ -925,22 +988,22 @@
 
   /* Уся галерея однієї висоти з фото-1: бічні колонки заповнюють рядок, плитки ділять висоту (пропорції як у колишніх aspect-ratio) */
   .locationPage .locationGalleryColumnMid .locationGalleryTile:first-child {
-    flex: 1.778 1 0;
+    flex: 1 1 0;
     min-height: 0;
   }
 
   .locationPage .locationGalleryColumnMid .locationGalleryTile:last-child {
-    flex: 1 1 0;
+    flex: 1.778 1 0;
     min-height: 0;
   }
 
   .locationPage .locationGalleryColumnRight .locationGalleryTile:first-child {
-    flex: 0.563 1 0;
+    flex: 1 1 0;
     min-height: 0;
   }
 
   .locationPage .locationGalleryColumnRight .locationGalleryTile:last-child {
-    flex: 1 1 0;
+    flex: 0.563 1 0;
     min-height: 0;
   }
 
@@ -1067,11 +1130,11 @@
     justify-self: start;
     align-self: center;
     z-index: 2;
-    transform: translateX(calc(100cqw - var(--location-gallery-total-w) - 50% + 48px));
+    transform: translateX(calc(100cqw - var(--location-gallery-total-w) - 50% + 48px + 16px));
   }
 
   .locationCallFab:hover {
-    transform: translateX(calc(100cqw - var(--location-gallery-total-w) - 50% + 48px)) scale(1.06);
+    transform: translateX(calc(100cqw - var(--location-gallery-total-w) - 50% + 48px + 16px)) scale(1.06);
   }
 
   .locationColInfo {
@@ -1205,28 +1268,28 @@
   align-items: stretch;
 }
 
-/* Середня колонка: було 9:16 та 1:1 → після масштабу w×1.1, h×0.75: 33/40 та 22/15 */
+/* Середня колонка: верхня й нижня плитки — пропорції та flex поміняні місцями */
 .locationGalleryColumnMid .locationGalleryTile:first-child .locationGalleryMedia {
-  aspect-ratio: 33 / 40;
+  aspect-ratio: 22 / 15;
   width: 100%;
   height: auto;
 }
 
 .locationGalleryColumnMid .locationGalleryTile:last-child .locationGalleryMedia {
-  aspect-ratio: 22 / 15;
+  aspect-ratio: 33 / 40;
   width: 100%;
   height: auto;
 }
 
-/* Права колонка: було 1:1 та 9:16 */
+/* Права колонка: верхня й нижня — також поміняні місцями */
 .locationGalleryColumnRight .locationGalleryTile:first-child .locationGalleryMedia {
-  aspect-ratio: 22 / 15;
+  aspect-ratio: 33 / 40;
   width: 100%;
   height: auto;
 }
 
 .locationGalleryColumnRight .locationGalleryTile:last-child .locationGalleryMedia {
-  aspect-ratio: 33 / 40;
+  aspect-ratio: 22 / 15;
   width: 100%;
   height: auto;
 }

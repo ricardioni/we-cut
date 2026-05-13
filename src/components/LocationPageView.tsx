@@ -15,9 +15,9 @@ function telHref(phone: string) {
   return `tel:${phone.replace(/\s/g, "")}`;
 }
 
-function renderGalleryTile(item: GalleryItem, location: LocationItem, key: string) {
+function renderGalleryTile(item: GalleryItem, location: LocationItem, key: string, revealClass?: string) {
   return (
-    <div key={key} className={styles.locationGalleryTile}>
+    <div key={key} className={[styles.locationGalleryTile, revealClass].filter(Boolean).join(" ")}>
       <div className={styles.locationGalleryMedia}>
         {item.type === "video" ? (
           <video controls preload="none" playsInline poster={item.poster} className={styles.locationGalleryVideo}>
@@ -55,17 +55,23 @@ export default function LocationPageView({ location }: Props) {
       <div className={`${styles.container} ${styles.locationLayout}`}>
         <div className={styles.locationColIntro}>
           <div className={styles.locationIntroBlock}>
-            {copy.intro[lang].map((paragraph, index) => (
-              <p key={index} className={styles.locationIntro}>
-                {paragraph}
-              </p>
-            ))}
+            <div className={styles.revealLocationIntro}>
+              {copy.intro[lang].map((paragraph, index) => (
+                <p key={index} className={styles.locationIntro}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
-        <a href={telHref(location.phone)} className={styles.locationCallFab} aria-label="Подзвонити в WECUT">
+        <a
+          href={telHref(location.phone)}
+          className={`${styles.locationCallFab} ${styles.revealLocationCall}`}
+          aria-label="Подзвонити в WECUT"
+        >
           <Image src="/media/hero-call-icon.png.png" alt="" width={44} height={44} />
         </a>
-        <div className={styles.locationColInfo}>
+        <div className={`${styles.locationColInfo} ${styles.revealLocationMeta}`}>
           <h1 id="location-heading" className={styles.locationHeading}>
             {copy.heading[lang]}
           </h1>
@@ -91,7 +97,7 @@ export default function LocationPageView({ location }: Props) {
 
         <div className={styles.locationGallery}>
           {main ? (
-            <div className={styles.locationGalleryMain}>
+            <div className={`${styles.locationGalleryMain} ${styles.revealLocationPhoto1}`}>
               <div className={styles.locationGalleryMedia}>
                 {main.type === "video" ? (
                   <video controls preload="none" playsInline poster={main.poster} className={styles.locationGalleryVideo}>
@@ -112,14 +118,14 @@ export default function LocationPageView({ location }: Props) {
           ) : null}
           {t0 && t2 ? (
             <div className={styles.locationGalleryColumnMid}>
-              {renderGalleryTile(t0, location, `mid-0-${t0.src}`)}
-              {renderGalleryTile(t2, location, `mid-2-${t2.src}`)}
+              {renderGalleryTile(t0, location, `mid-0-${t0.src}`, styles.revealLocationPhoto2)}
+              {renderGalleryTile(t2, location, `mid-2-${t2.src}`, styles.revealLocationPhoto4)}
             </div>
           ) : null}
           {t1 && t3 ? (
             <div className={styles.locationGalleryColumnRight}>
-              {renderGalleryTile(t1, location, `right-1-${t1.src}`)}
-              {renderGalleryTile(t3, location, `right-3-${t3.src}`)}
+              {renderGalleryTile(t1, location, `right-1-${t1.src}`, styles.revealLocationPhoto3)}
+              {renderGalleryTile(t3, location, `right-3-${t3.src}`, styles.revealLocationPhoto5)}
             </div>
           ) : null}
         </div>

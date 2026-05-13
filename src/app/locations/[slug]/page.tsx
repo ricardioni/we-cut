@@ -28,7 +28,7 @@ export default async function LocationPage({ params }: Props) {
     notFound();
   }
 
-  const activeNav = location.slug === "kyiv-center" ? "pechersk" : "unitcity";
+  const activeNav = location.slug === "kyiv-pechersk" ? "pechersk" : "unitcity";
 
   return (
     <div className={`${styles.page} ${styles.locationPage}`}>

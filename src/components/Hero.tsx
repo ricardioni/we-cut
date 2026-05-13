@@ -41,12 +41,12 @@ export default function Hero({ instagramUrl, compact = false, activeNav, showHea
         <div className={styles.heroTopRow}>
           <nav className={styles.heroDesktopNav}>
             <Link href="/services" className={navClass(activeNav === "services")}>
-              Послуги
+              {lang === "en" ? "Services" : "Послуги"}
             </Link>
-            <Link href="/locations/kyiv-center" className={navClass(activeNav === "pechersk")}>
+            <Link href="/locations/kyiv-pechersk" className={navClass(activeNav === "pechersk")}>
               Pechersk
             </Link>
-            <Link href="/locations/lviv-district" className={navClass(activeNav === "unitcity")}>
+            <Link href="/locations/kyiv-unitcity" className={navClass(activeNav === "unitcity")}>
               UnitCity
             </Link>
           </nav>
@@ -92,7 +92,7 @@ export default function Hero({ instagramUrl, compact = false, activeNav, showHea
           <>
             <div className={styles.collage}>
               <div className={`${styles.collageCard} ${styles.cardA} ${styles.revealHero1}`}>
-                <Image src="/media/hero-1.jpg" alt="Barber portrait" fill sizes="(max-width: 980px) 100vw, 42vw" unoptimized />
+                <Image src="/media/hero-1.png" alt="Barber portrait" fill sizes="(max-width: 980px) 100vw, 42vw" unoptimized />
               </div>
               <div className={`${styles.collageCard} ${styles.cardB} ${styles.revealHero2}`}>
                 <Image src="/media/hero-2.jpg" alt="Client haircut detail" fill sizes="(max-width: 980px) 100vw, 40vw" unoptimized />
@@ -118,7 +118,7 @@ export default function Hero({ instagramUrl, compact = false, activeNav, showHea
                   <Image src="/media/hero-call-icon.png.png" alt="Call icon" width={44} height={44} />
                 </a>
                 <div className={`${styles.heroSideImage} ${styles.revealHero3}`}>
-                  <Image src="/media/hero-3.jpg" alt="Barber tools setup" width={220} height={280} unoptimized />
+                  <Image src="/media/hero-3.png" alt="Barber tools setup" width={220} height={280} unoptimized />
                 </div>
               </div>
             </div>

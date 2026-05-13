@@ -36,8 +36,8 @@ export default function HomePage() {
     };
   }, []);
 
-  const unit = locations.find((l) => l.slug === "lviv-district");
-  const pech = locations.find((l) => l.slug === "kyiv-center");
+  const unit = locations.find((l) => l.slug === "kyiv-unitcity");
+  const pech = locations.find((l) => l.slug === "kyiv-pechersk");
 
   return (
     <div className={`${styles.page} ${styles.homePageLocked}`}>
