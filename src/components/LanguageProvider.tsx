@@ -1,6 +1,16 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Suspense,
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { useSearchParams } from "next/navigation";
 
 export type SiteLanguage = "en" | "ua";
 
@@ -42,11 +52,7 @@ function persistLang(lang: SiteLanguage) {
   }
   try {
     const url = new URL(window.location.href);
-    if (lang === "ua") {
-      url.searchParams.delete("lang");
-    } else {
-      url.searchParams.set("lang", lang);
-    }
+    url.searchParams.set("lang", lang);
     const qs = url.searchParams.toString();
     const next = `${url.pathname}${qs ? `?${qs}` : ""}${url.hash}`;
     window.history.replaceState(null, "", next);
@@ -55,9 +61,42 @@ function persistLang(lang: SiteLanguage) {
   }
 }
 
+export function useSiteLanguage() {
+  const context = useContext(LanguageContext);
+  if (!context) {
+    throw new Error("useSiteLanguage must be used within LanguageProvider");
+  }
+  return context;
+}
+
+/** Після soft navigation Next.js `?lang=` оновлюється, а провайдер лишався зі старим станом. */
+function LangQuerySync() {
+  const { lang, setLang } = useSiteLanguage();
+  const searchParams = useSearchParams();
+  const q = searchParams.get("lang");
+
+  useEffect(() => {
+    if (q === "en" || q === "ua") {
+      if (lang !== q) setLang(q);
+    }
+  }, [q, lang, setLang]);
+
+  return null;
+}
+
 export default function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<SiteLanguage>("ua");
+  const [lang, setLangState] = useState<SiteLanguage>("ua");
   const userChangedLang = useRef(false);
+
+  const setLang = useCallback((next: SiteLanguage) => {
+    userChangedLang.current = true;
+    setLangState(next);
+  }, []);
+
+  const toggleLang = useCallback(() => {
+    userChangedLang.current = true;
+    setLangState((prev) => (prev === "en" ? "ua" : "en"));
+  }, []);
 
   useEffect(() => {
     const fromUrl = readUrlLang();
@@ -65,7 +104,7 @@ export default function LanguageProvider({ children }: { children: React.ReactNo
     const resolved = fromUrl ?? fromStorage;
     if (resolved) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- гідрація мови з URL / localStorage після mount
-      setLang(resolved);
+      setLangState(resolved);
       persistLang(resolved);
     }
   }, []);
@@ -78,25 +117,18 @@ export default function LanguageProvider({ children }: { children: React.ReactNo
   const value = useMemo<LanguageContextValue>(
     () => ({
       lang,
-      setLang: (next: SiteLanguage) => {
-        userChangedLang.current = true;
-        setLang(next);
-      },
-      toggleLang: () => {
-        userChangedLang.current = true;
-        setLang((prev) => (prev === "en" ? "ua" : "en"));
-      },
+      setLang,
+      toggleLang,
     }),
-    [lang]
+    [lang, setLang, toggleLang]
   );
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
-}
-
-export function useSiteLanguage() {
-  const context = useContext(LanguageContext);
-  if (!context) {
-    throw new Error("useSiteLanguage must be used within LanguageProvider");
-  }
-  return context;
+  return (
+    <LanguageContext.Provider value={value}>
+      <Suspense fallback={null}>
+        <LangQuerySync />
+      </Suspense>
+      {children}
+    </LanguageContext.Provider>
+  );
 }

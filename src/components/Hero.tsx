@@ -16,13 +16,12 @@ type Props = {
   showHeaderBooking?: boolean;
 };
 
+/** Завжди явний `lang=`, інакше після кліку «ua» зникає query, а в localStorage лишається `en` — мова не змінюється. */
 function buildLangHref(pathname: string, search: string, target: "ua" | "en"): string {
   const raw = search.startsWith("?") ? search.slice(1) : search;
   const p = new URLSearchParams(raw);
-  if (target === "ua") p.delete("lang");
-  else p.set("lang", "en");
-  const qs = p.toString();
-  return `${pathname || "/"}${qs ? `?${qs}` : ""}`;
+  p.set("lang", target);
+  return `${pathname || "/"}?${p.toString()}`;
 }
 
 function InstagramIcon() {
