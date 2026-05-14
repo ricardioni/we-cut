@@ -40,6 +40,9 @@
   align-items: center;
   padding: 0.4rem 0 1rem;
   margin-bottom: 0.3rem;
+  /* Колаж (.collage) зсунутий translateY(-64px) і може накривати шапку — кліки йшли не в ua/en */
+  position: relative;
+  z-index: 30;
 }
 
 .heroDesktopNav {
@@ -160,7 +163,8 @@
   display: inline-flex;
 }
 
-.heroTopBookingBtn {
+.heroTopBookingBtn,
+a.heroTopBookingBtn {
   display: none;
   flex-shrink: 0;
   position: relative;
@@ -174,6 +178,7 @@
   color: var(--brand-accent);
   background: transparent;
   isolation: isolate;
+  text-decoration: none;
   /* 22px; плашка на −8px нижче за попередній варіант (28px + calc(0.5rem − 6.25px)) */
   padding: calc(0.5rem - 6.5px) 0.85rem;
   text-align: center;
@@ -181,7 +186,8 @@
   white-space: nowrap;
 }
 
-.heroTopBookingBtn::before {
+.heroTopBookingBtn::before,
+a.heroTopBookingBtn::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -191,7 +197,8 @@
   transition: transform 0.28s ease;
 }
 
-.heroTopBookingBtn:hover::before {
+.heroTopBookingBtn:hover::before,
+a.heroTopBookingBtn:hover::before {
   transform: scale(1.2);
 }
 
@@ -212,11 +219,13 @@
     align-self: stretch;
   }
 
-  .heroTopBookingBtn {
+  .heroTopBookingBtn,
+  a.heroTopBookingBtn {
     display: block;
   }
 
-  .hero:not(.heroHomeNoHeaderBooking) .heroTopBookingBtn {
+  .hero:not(.heroHomeNoHeaderBooking) .heroTopBookingBtn,
+  .hero:not(.heroHomeNoHeaderBooking) a.heroTopBookingBtn {
     width: calc(220px * var(--loc-gallery-w) - 8px);
     max-width: 100%;
     box-sizing: border-box;
@@ -275,6 +284,34 @@
   min-width: 70px;
   padding: 0;
   cursor: pointer;
+}
+
+.heroLangGroup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  min-width: 70px;
+}
+
+.heroLangLink {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 16px;
+  font-family: var(--gotham-regular);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.heroLangLink:hover {
+  text-decoration: none;
 }
 
 .heroLangActive {
@@ -482,11 +519,13 @@
     animation-delay: 0s;
   }
 
-  .heroTopBookingBtn::before {
+  .heroTopBookingBtn::before,
+  a.heroTopBookingBtn::before {
     transition: none;
   }
 
-  .heroTopBookingBtn:hover::before {
+  .heroTopBookingBtn:hover::before,
+  a.heroTopBookingBtn:hover::before {
     transform: none;
   }
 }
@@ -535,7 +574,8 @@
   border: 0;
 }
 
-.heroBookingRibbon {
+.heroBookingRibbon,
+a.heroBookingRibbon {
   position: absolute;
   left: calc(var(--detail-left) - 20px + 104px);
   right: calc(var(--detail-right) - 20px - 88px);
@@ -555,9 +595,12 @@
   cursor: pointer;
   font-family: var(--gotham-regular);
   font-weight: 400;
+  text-decoration: none;
+  box-sizing: border-box;
 }
 
-.heroBookingRibbon::before {
+.heroBookingRibbon::before,
+a.heroBookingRibbon::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -567,11 +610,13 @@
   transition: transform 0.28s ease;
 }
 
-.heroBookingRibbon:hover {
+.heroBookingRibbon:hover,
+a.heroBookingRibbon:hover {
   transform: translateY(-50%);
 }
 
-.heroBookingRibbon:hover::before {
+.heroBookingRibbon:hover::before,
+a.heroBookingRibbon:hover::before {
   transform: scale(1.2);
 }
 

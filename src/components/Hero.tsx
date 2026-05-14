@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { useSiteLanguage } from "@/components/LanguageProvider";
 import { contact } from "@/data/locations";
 import styles from "./site.module.css";
@@ -13,6 +15,15 @@ type Props = {
   /** false on home: booking only via collage ribbon, not the top bar button */
   showHeaderBooking?: boolean;
 };
+
+function buildLangHref(pathname: string, search: string, target: "ua" | "en"): string {
+  const raw = search.startsWith("?") ? search.slice(1) : search;
+  const p = new URLSearchParams(raw);
+  if (target === "ua") p.delete("lang");
+  else p.set("lang", "en");
+  const qs = p.toString();
+  return `${pathname || "/"}${qs ? `?${qs}` : ""}`;
+}
 
 function InstagramIcon() {
   return (
@@ -29,7 +40,17 @@ function navClass(active: boolean) {
 }
 
 export default function Hero({ instagramUrl, compact = false, activeNav, showHeaderBooking = true }: Props) {
-  const { lang, toggleLang } = useSiteLanguage();
+  const { lang } = useSiteLanguage();
+  const pathname = usePathname() || "/";
+  const [search, setSearch] = useState("");
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- синхронізація query для href ua/en після mount / зміни шляху
+    setSearch(typeof window !== "undefined" ? window.location.search : "");
+  }, [pathname]);
+
+  const hrefUa = useMemo(() => buildLangHref(pathname, search, "ua"), [pathname, search]);
+  const hrefEn = useMemo(() => buildLangHref(pathname, search, "en"), [pathname, search]);
+
   const ig = instagramUrl ?? contact.instagram;
   const headerBooking = showHeaderBooking;
 
@@ -62,10 +83,22 @@ export default function Hero({ instagramUrl, compact = false, activeNav, showHea
             className={`${styles.heroTopRight} ${!headerBooking ? styles.heroTopRightWithoutBooking : ""}`}
           >
             <div className={styles.heroTopRightTools}>
-              <button className={styles.heroLang} type="button" onClick={toggleLang} aria-label="Switch language">
-                <span className={lang === "ua" ? styles.heroLangActive : styles.heroLangInactive}>ua</span>
-                <span className={lang === "en" ? styles.heroLangActive : styles.heroLangInactive}>en</span>
-              </button>
+              <div className={styles.heroLangGroup} role="group" aria-label="Language">
+                <a
+                  href={hrefUa}
+                  className={`${styles.heroLangLink} ${lang === "ua" ? styles.heroLangActive : styles.heroLangInactive}`}
+                  aria-current={lang === "ua" ? "true" : undefined}
+                >
+                  ua
+                </a>
+                <a
+                  href={hrefEn}
+                  className={`${styles.heroLangLink} ${lang === "en" ? styles.heroLangActive : styles.heroLangInactive}`}
+                  aria-current={lang === "en" ? "true" : undefined}
+                >
+                  en
+                </a>
+              </div>
               <a
                 href={ig}
                 target="_blank"
